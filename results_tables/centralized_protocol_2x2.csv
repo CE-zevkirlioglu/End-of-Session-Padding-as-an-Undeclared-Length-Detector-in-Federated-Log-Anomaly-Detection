@@ -1,0 +1,9 @@
+Dataset,Training protocol,Evaluation protocol,Precision (%),Recall (%),F1 (%),FPR (%),Selected decision rule
+HDFS,Masked,Masked,91.98 ± 2.43,79.79 ± 1.80,85.40 ± 0.47,0.21 ± 0.08,"Probability threshold (τ) ×4, Top-g ×1"
+HDFS,Masked,Padding-inclusive,93.28 ± 2.10,96.66 ± 1.80,94.90 ± 0.50,0.21 ± 0.08,"Probability threshold (τ) ×4, Top-g ×1"
+HDFS,Padding-inclusive,Masked,86.71 ± 0.30,83.12 ± 0.02,84.88 ± 0.15,0.38 ± 0.01,Top-g ×5
+HDFS,Padding-inclusive,Padding-inclusive,93.76 ± 1.80,95.46 ± 2.32,94.56 ± 0.87,0.19 ± 0.06,Probability threshold (τ) ×5
+BGL,Masked,Masked,80.71 ± 0.48,98.13 ± 0.06,88.57 ± 0.30,5.52 ± 0.17,Top-g ×5
+BGL,Masked,Padding-inclusive,44.88 ± 14.52,93.39 ± 10.05,58.24 ± 9.61,32.96 ± 16.35,Top-g ×5
+BGL,Padding-inclusive,Masked,78.81 ± 1.74,98.20 ± 0.10,87.43 ± 1.06,6.23 ± 0.67,Top-g ×5
+BGL,Padding-inclusive,Padding-inclusive,80.95 ± 1.33,97.91 ± 0.30,88.62 ± 0.68,5.43 ± 0.47,Top-g ×5

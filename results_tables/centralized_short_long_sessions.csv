@@ -1,0 +1,9 @@
+Dataset,Session group (test),Sessions,"Share flagged anomalous, masked (%)","Share flagged anomalous, padding-inclusive (%)"
+HDFS,Short anomalous (L ≤ 10),"1,190",52.27 ± 0.00,100.00 ± 0.00
+HDFS,Long anomalous (L > 10),"2,177",94.83 ± 2.78,92.97 ± 3.59
+HDFS,Short normal (L ≤ 10),0,n/a,n/a
+HDFS,Long normal (L > 10),"111,645",0.21 ± 0.08,0.19 ± 0.06
+BGL,Short anomalous (L ≤ 10),262,88.93 ± 0.00,88.93 ± 0.00
+BGL,Long anomalous (L > 10),"1,785",99.48 ± 0.07,99.23 ± 0.35
+BGL,Short normal (L ≤ 10),"3,568",1.79 ± 0.09,1.72 ± 0.33
+BGL,Long normal (L > 10),"5,129",8.11 ± 0.29,8.02 ± 0.59

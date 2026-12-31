@@ -1,0 +1,371 @@
+{
+  "folder": "protocols_mm",
+  "script": "scripts/run_federated_protocols.py",
+  "other_outputs_of_the_same_runs": [
+    "protocols_mp"
+  ],
+  "experiment_count": 10,
+  "run_count": 50,
+  "experiments": [
+    {
+      "dataset": "BGL",
+      "scenario": "dir0.1",
+      "method": "fedavg-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "dir0.1",
+        "--method",
+        "fedavg",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.594,
+      "records": [
+        "protocols_mm/BGL/dir0.1_fedavg-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/dir0.1_fedavg-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/dir0.1_fedavg-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/dir0.1_fedavg-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/dir0.1_fedavg-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "BGL",
+      "scenario": "dir0.1",
+      "method": "head_sharing-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "dir0.1",
+        "--method",
+        "head_sharing",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.493,
+      "records": [
+        "protocols_mm/BGL/dir0.1_head_sharing-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/dir0.1_head_sharing-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/dir0.1_head_sharing-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/dir0.1_head_sharing-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/dir0.1_head_sharing-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "BGL",
+      "scenario": "natural",
+      "method": "fedavg-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "natural",
+        "--method",
+        "fedavg",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.703,
+      "records": [
+        "protocols_mm/BGL/natural_fedavg-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/natural_fedavg-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/natural_fedavg-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/natural_fedavg-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/natural_fedavg-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "BGL",
+      "scenario": "natural",
+      "method": "head_sharing-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "natural",
+        "--method",
+        "head_sharing",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.592,
+      "records": [
+        "protocols_mm/BGL/natural_head_sharing-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/natural_head_sharing-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/natural_head_sharing-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/natural_head_sharing-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/natural_head_sharing-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "BGL",
+      "scenario": "iid",
+      "method": "fedavg-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "iid",
+        "--method",
+        "fedavg",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.783,
+      "records": [
+        "protocols_mm/BGL/iid_fedavg-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/iid_fedavg-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/iid_fedavg-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/iid_fedavg-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/iid_fedavg-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "BGL",
+      "scenario": "iid",
+      "method": "head_sharing-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "BGL",
+        "--scenario",
+        "iid",
+        "--method",
+        "head_sharing",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.658,
+      "records": [
+        "protocols_mm/BGL/iid_head_sharing-prior-ls32768r6_s0.json",
+        "protocols_mm/BGL/iid_head_sharing-prior-ls32768r6_s1.json",
+        "protocols_mm/BGL/iid_head_sharing-prior-ls32768r6_s2.json",
+        "protocols_mm/BGL/iid_head_sharing-prior-ls32768r6_s3.json",
+        "protocols_mm/BGL/iid_head_sharing-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "HDFS",
+      "scenario": "dir0.1",
+      "method": "fedavg-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "HDFS",
+        "--scenario",
+        "dir0.1",
+        "--method",
+        "fedavg",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.615,
+      "records": [
+        "protocols_mm/HDFS/dir0.1_fedavg-prior-ls32768r6_s0.json",
+        "protocols_mm/HDFS/dir0.1_fedavg-prior-ls32768r6_s1.json",
+        "protocols_mm/HDFS/dir0.1_fedavg-prior-ls32768r6_s2.json",
+        "protocols_mm/HDFS/dir0.1_fedavg-prior-ls32768r6_s3.json",
+        "protocols_mm/HDFS/dir0.1_fedavg-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "HDFS",
+      "scenario": "dir0.1",
+      "method": "head_sharing-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "HDFS",
+        "--scenario",
+        "dir0.1",
+        "--method",
+        "head_sharing",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.541,
+      "records": [
+        "protocols_mm/HDFS/dir0.1_head_sharing-prior-ls32768r6_s0.json",
+        "protocols_mm/HDFS/dir0.1_head_sharing-prior-ls32768r6_s1.json",
+        "protocols_mm/HDFS/dir0.1_head_sharing-prior-ls32768r6_s2.json",
+        "protocols_mm/HDFS/dir0.1_head_sharing-prior-ls32768r6_s3.json",
+        "protocols_mm/HDFS/dir0.1_head_sharing-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "HDFS",
+      "scenario": "iid",
+      "method": "fedavg-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "HDFS",
+        "--scenario",
+        "iid",
+        "--method",
+        "fedavg",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.7,
+      "records": [
+        "protocols_mm/HDFS/iid_fedavg-prior-ls32768r6_s0.json",
+        "protocols_mm/HDFS/iid_fedavg-prior-ls32768r6_s1.json",
+        "protocols_mm/HDFS/iid_fedavg-prior-ls32768r6_s2.json",
+        "protocols_mm/HDFS/iid_fedavg-prior-ls32768r6_s3.json",
+        "protocols_mm/HDFS/iid_fedavg-prior-ls32768r6_s4.json"
+      ]
+    },
+    {
+      "dataset": "HDFS",
+      "scenario": "iid",
+      "method": "head_sharing-prior-ls32768r6",
+      "script": "scripts/run_federated_protocols.py",
+      "options": [
+        "--dataset",
+        "HDFS",
+        "--scenario",
+        "iid",
+        "--method",
+        "head_sharing",
+        "--rounds",
+        "6",
+        "--local-samples",
+        "32768",
+        "--train",
+        "masked"
+      ],
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "record_count": 5,
+      "duration_hours": 0.606,
+      "records": [
+        "protocols_mm/HDFS/iid_head_sharing-prior-ls32768r6_s0.json",
+        "protocols_mm/HDFS/iid_head_sharing-prior-ls32768r6_s1.json",
+        "protocols_mm/HDFS/iid_head_sharing-prior-ls32768r6_s2.json",
+        "protocols_mm/HDFS/iid_head_sharing-prior-ls32768r6_s3.json",
+        "protocols_mm/HDFS/iid_head_sharing-prior-ls32768r6_s4.json"
+      ]
+    }
+  ]
+}

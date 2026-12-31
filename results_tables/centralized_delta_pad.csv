@@ -1,0 +1,23 @@
+Dataset,Comparison (test),Padding-inclusive (%),Masked (%),Difference (points)
+HDFS,F1: padding-inclusive pipeline − masked pipeline (Δpad),94.56 ± 0.87,85.40 ± 0.47,9.16 ± 0.73
+HDFS,"F1: same model (trained masked), two evaluation protocols",94.90 ± 0.50,85.40 ± 0.47,9.50 ± 0.19
+HDFS,"F1: same model (trained padding-inclusive), two evaluation protocols",94.56 ± 0.87,84.88 ± 0.15,9.68 ± 0.79
+HDFS,Recall: padding-inclusive pipeline − masked pipeline,95.46 ± 2.32,79.79 ± 1.80,15.67 ± 2.40
+HDFS,Precision: padding-inclusive pipeline − masked pipeline,93.76 ± 1.80,91.98 ± 2.43,1.78 ± 1.53
+HDFS,FPR: padding-inclusive pipeline − masked pipeline,0.19 ± 0.06,0.21 ± 0.08,-0.02 ± 0.05
+HDFS,"F1, threshold rule only",94.56 ± 0.87,85.38 ± 0.49,9.18 ± 0.71
+HDFS,"F1, Top-g rule only",94.00 ± 0.16,84.79 ± 0.42,9.21 ± 0.51
+HDFS,Statistic: paired t-test p value (5 seeds),,,0.000015
+HDFS,Statistic: Wilcoxon signed-rank test p value (smallest possible value with 5 seeds is 0.0625),,,0.0625
+HDFS,"Statistic: McNemar, sessions that only the padding-inclusive / only the masked pipeline classifies correctly (mean over seeds)",682,133,largest p = 3.2e-58
+BGL,F1: padding-inclusive pipeline − masked pipeline (Δpad),88.62 ± 0.68,88.57 ± 0.30,0.05 ± 0.86
+BGL,"F1: same model (trained masked), two evaluation protocols",58.24 ± 9.61,88.57 ± 0.30,-30.33 ± 9.46
+BGL,"F1: same model (trained padding-inclusive), two evaluation protocols",88.62 ± 0.68,87.43 ± 1.06,1.19 ± 0.78
+BGL,Recall: padding-inclusive pipeline − masked pipeline,97.91 ± 0.30,98.13 ± 0.06,-0.22 ± 0.28
+BGL,Precision: padding-inclusive pipeline − masked pipeline,80.95 ± 1.33,80.71 ± 0.48,0.24 ± 1.60
+BGL,FPR: padding-inclusive pipeline − masked pipeline,5.43 ± 0.47,5.52 ± 0.17,-0.09 ± 0.57
+BGL,"F1, threshold rule only",83.06 ± 2.47,68.25 ± 5.34,14.81 ± 5.24
+BGL,"F1, Top-g rule only",88.62 ± 0.68,88.57 ± 0.30,0.05 ± 0.86
+BGL,Statistic: paired t-test p value (5 seeds),,,0.921173
+BGL,Statistic: Wilcoxon signed-rank test p value (smallest possible value with 5 seeds is 0.0625),,,1.0000
+BGL,"Statistic: McNemar, sessions that only the padding-inclusive / only the masked pipeline classifies correctly (mean over seeds)",51,48,largest p = 2.0e-02

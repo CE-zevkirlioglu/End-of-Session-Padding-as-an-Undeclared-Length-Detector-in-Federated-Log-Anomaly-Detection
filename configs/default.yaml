@@ -1,0 +1,95 @@
+# Default configuration. The values are starting settings and can be tuned on the validation set.
+# Experiment files list only the fields they change. Everything else comes from this file.
+
+experiment:
+  name: default
+  seed: 0                 # master seed; experiments are run with at least 3, preferably 5 seeds
+  seeds: [0, 1, 2, 3, 4]
+  device: auto            # auto | cpu | mps | cuda
+
+data:
+  dataset: HDFS           # HDFS | BGL
+  window_size: 10         # W (sensitivity: 5, 10, 20)
+  step: 1
+  pad_id: 0
+  unk_id: 1
+  bgl_window_hours: 6     # BGL session: (rack, fixed 6-hour window); windows do not overlap
+  bgl_group: rack         # rack | midplane | global
+  split_fractions: [0.7, 0.1, 0.2]  # train, validation, test (HDFS: stratified random at session level)
+  # BGL is chronological: the first bgl_period_fraction of the lines is the "training period". The validation
+  # split is drawn at random at session level from this period (share: bgl_val_within_period). The rest is the
+  # test split. Windows that start at or after bgl_drift_start are reported separately as the "drift slice".
+  bgl_period_fraction: 0.7
+  bgl_val_within_period: 0.125
+  bgl_drift_start: "2005-11-15"
+  # Thunderbird (first 20 million lines): session = (node group, fixed time window). A node group is
+  # tbird_group_size consecutive nodes of the same family (an, bn, cn, dn, en); management nodes are grouped by name.
+  tbird_window_hours: 0.25   # 15-minute window
+  tbird_group_size: 32
+  tbird_period_fraction: 0.7
+  tbird_val_within_period: 0.125
+  split_seed: 0           # the split is the same in all experiments; experiment seeds change only the training
+
+parsing:
+  depth: 4                # depth of the Drain tree
+  sim_th: 0.5             # Drain similarity threshold (st ≈ 0.4–0.5)
+  masks: [blk_id, ip, number, path]
+
+partition:
+  scenario: iid           # iid | dir0.5 | dir0.1 | natural (BGL only)
+  num_clients: 10         # K (sensitivity: 5, 10, 20); K = 9 in the natural partition (8 rack rows + nodes without a location)
+  num_session_types: 8    # C ≈ 5–10; k-means on the event-frequency vectors of the normal training sessions
+  type_seed: 0            # the session types are the same in all experiments
+  alphas: [0.5, 0.1]      # Dirichlet α values
+  min_client_share: 0.002 # every client must hold at least this share of the normal training sessions (otherwise the draw is repeated)
+
+model:
+  embedding_dim: 32       # HDFS-small: 32/64 · standard: 64/128
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.1
+
+decision:
+  rule: top_g             # top_g | threshold
+  top_g: 9                # starting value for HDFS; selected on the validation set
+  threshold: null         # τ (alternative decision rule)
+
+train:
+  optimizer: adam         # adam | sgd
+  lr: 0.001               # 0.01 with momentum 0.9 for SGD
+  momentum: 0.9
+  batch_size: 512         # 256–1024
+  epochs: 10              # centralized training only
+
+fl:
+  method: fedavg          # centralized | local_only | fedavg | fedprox | partial | partial_fedprox | proposed
+  rounds: 50              # R = 50–100
+  local_epochs: 1         # E = 1–2 (sensitivity: 1, 2, 5)
+  participation: 1.0      # additional experiment: 0.5
+  share_embedding: true   # false: the embedding layer also stays local
+
+fedprox:
+  mu: 0.01                # grid for a fixed μ: 0.001, 0.01, 0.1, 1
+
+dgc:
+  mu0: 0.1                # grid: 0.01, 0.1, 1
+  mu_min_factor: 0.1      # μ_min = 0.1·μ₀
+  mu_max_factor: 1.5      # μ_max = 1.5·μ₀
+  beta: 0.5               # exponential smoothing
+
+sfl:
+  enabled: false
+  gamma: 2.0              # grid: 0, 1, 2, 3
+  beta_alpha: 0.5         # exponent of the inverse frequency (option: 1)
+  alpha_clip: 10.0
+
+dasi:
+  enabled: false
+  lambda: 0.1             # grid: 0, 0.05, 0.1, 0.2
+  negatives_per_window: 1 # 1–4
+  target: body            # body | head | last_layer
+
+evaluation:
+  protocols: [masked, padding_included]   # masked: PAD enters neither the model, the loss nor the metric · padding_included: PAD is an ordinary symbol
+  level: session
+  unk_policy: alarm                       # alarm: an UNK target counts as anomalous · mask: it takes no part in the decision (both are reported on the BGL drift slice)

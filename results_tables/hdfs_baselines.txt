@@ -1,0 +1,9 @@
+HDFS test set, frequency rule with g = 10
+rule, masked protocol            : TP 2799 FP 409 FN 568 | P 87.25 R 83.13 F1 85.14
+rule, padding-inclusive (L <= 10): TP 3367 FP 409 FN 0 | P 89.17 R 100.00 F1 94.27
+rule + short-session bound (L<13): TP 3367 FP 409 FN 0 | P 89.17 R 100.00 F1 94.27
+length only (L < 13)             : TP 1191 FP 0 FN 2176 | P 100.00 R 35.37 F1 52.26
+short anomalous test sessions: 1190, flagged by the rule: 622, not flagged: 568
+lengths of the short anomalous sessions that the rule does not flag: {2: 568}
+lengths of all short anomalous test sessions: {2: 568, 3: 3, 4: 617, 8: 2}
+anomalous sessions with fewer than 10 events in the whole dataset: 6191 of 16838
